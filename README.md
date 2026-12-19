@@ -19,3 +19,10 @@ becomes mandatory for older builds with nothing to update by hand.
 Current state: `min_version` is blank, so the gate is **disabled** (dormant).
 The next tagged release will set it and activate the gate. The gate also
 fail-opens: if this file is ever unreachable, the app runs normally.
+
+## CI
+
+This repository has no CI, on purpose. It holds only the version pointer that
+the app reads (`version.csv`) and no code, so there is nothing to build or
+test. Changes to `main` are protected by the organisation's rules for
+version-pointer repositories.

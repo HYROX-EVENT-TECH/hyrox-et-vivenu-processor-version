@@ -1,6 +1,6 @@
 # hyrox-et-vivenu-processor-version — Roadmap
 
-**Last updated**: 2026-12-14 (first roadmap)
+**Last updated**: 2026-12-19 (README says why there is no CI)
 
 _Draft by Claude from this repository. Not yet reviewed by the owner._
 
@@ -21,6 +21,7 @@ It now requires **5.1.15** or later. The README still says the check is switched
 - **2026-09-10** — pointer created (commit `5eddd39`); first minimum, 5.1.0 (`e64e7a4`)
 - **2026-12-07** — latest minimum, 5.1.15 (`fbb58cb`)
 - **2026-12-13** — dependency update settings added (PR #1)
+- **2026-12-19** — README says why this repository has no CI
 
 ## Next
 
