@@ -24,5 +24,4 @@ fail-opens: if this file is ever unreachable, the app runs normally.
 
 This repository has no CI, on purpose. It holds only the version pointer that
 the app reads (`version.csv`) and no code, so there is nothing to build or
-test. Changes to `main` are protected by the organisation's rules for
-version-pointer repositories.
+test.
