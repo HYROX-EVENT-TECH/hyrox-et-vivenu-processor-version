@@ -6,11 +6,14 @@
 The file is one `key,value` line per setting, UTF-8 without a BOM, LF line
 endings, a final newline and nothing else:
 
-    min_version,X.Y.Z
+    min_version,X.Y.Z     (or "min_version," with nothing after the comma)
     download_url,URL      (only when --download-url is given, and only that URL)
 
 X.Y.Z is three plain numbers without leading zeros: no "v", no pre-release or
-build suffix. Standard library only. Exits 1 with one line per problem.
+build suffix. An empty min_version is allowed on purpose: the apps read it as
+"no minimum", the documented way to switch the force-upgrade check off in an
+emergency, and this check must never block that change. Standard library only.
+Exits 1 with one line per problem.
 """
 
 import argparse
@@ -51,8 +54,9 @@ def problems(data, download_url=None):
         if fields[0] != key:
             found.append("line %d: expected key %r, got %r" % (number, key, fields[0]))
         if value is None:
-            if not SEMVER.fullmatch(fields[1]):
-                found.append("line %d: %r is not a plain X.Y.Z version" % (number, fields[1]))
+            # Empty is the documented "no minimum" switch; anything else is X.Y.Z.
+            if fields[1] != "" and not SEMVER.fullmatch(fields[1]):
+                found.append("line %d: %r is not a plain X.Y.Z version (or empty)" % (number, fields[1]))
         elif fields[1] != value:
             found.append("line %d: %s must be %s" % (number, key, value))
     return found

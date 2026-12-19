@@ -27,13 +27,19 @@ class Accepts(unittest.TestCase):
     def test_release_output_with_download_url(self):
         self.assertEqual(problems(release_output("5.1.16", URL), URL), [])
 
+    def test_blank_minimum_switches_the_gate_off(self):
+        # The apps read an empty min_version as "no minimum": the emergency
+        # switch. A required check must never block that change.
+        self.assertEqual(problems(b"min_version,\n"), [])
+        self.assertEqual(problems(b"min_version,\ndownload_url,%s\n" % URL.encode(), URL), [])
+
 
 class Rejects(unittest.TestCase):
     def assertRejected(self, data, download_url=None):
         self.assertNotEqual(problems(data, download_url), [], data)
 
     def test_versions_that_are_not_plain_x_y_z(self):
-        for version in ("", "1.2", "1.2.3.4", "v1.2.3", "01.2.3", "1.02.3",
+        for version in ("1.2", "1.2.3.4", "v1.2.3", "01.2.3", "1.02.3",
                         "1.2.3-rc1", "1.2.3+build", " 1.2.3", "1.2.3 ", "a.b.c"):
             self.assertRejected(release_output(version))
 
@@ -50,6 +56,9 @@ class Rejects(unittest.TestCase):
         self.assertRejected(b"min_version,1.2.3\nother,1\n")
         self.assertRejected(b"min_version,1.2.3,extra\n")
         self.assertRejected(b"min_version\n")
+        self.assertRejected(b"min_version, \n")
+        self.assertRejected(b"min_version,\r\n")
+        self.assertRejected(b"min_version,")
         self.assertRejected(b"Min_Version,1.2.3\n")
         self.assertRejected(b"version,1.2.3\n")
 
