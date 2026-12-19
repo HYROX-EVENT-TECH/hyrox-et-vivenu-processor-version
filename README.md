@@ -22,6 +22,8 @@ fail-opens: if this file is ever unreachable, the app runs normally.
 
 ## CI
 
-This repository has no CI, on purpose. It holds only the version pointer that
-the app reads (`version.csv`) and no code, so there is nothing to build or
-test.
+CI (`.github/workflows/ci.yml`, job `version-csv`) checks `version.csv` on
+every pull request and every push to `main`: one `min_version,X.Y.Z` line, then
+one `download_url` line with the app's releases URL, LF line endings, a final
+newline and nothing else. The check is `scripts/check_version_csv.py` (standard
+library only), with its tests beside it.

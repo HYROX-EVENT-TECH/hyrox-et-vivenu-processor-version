@@ -1,0 +1,28 @@
+name: CI
+
+# Checks that version.csv has exactly the format the app reads, on every pull
+# request and on every push to main (including the release job's own pushes).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  version-csv:
+    name: version-csv
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Test the checker
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+
+      - name: Check version.csv
+        # download_url is pinned: the release job writes exactly this URL. Change both together.
+        run: python3 scripts/check_version_csv.py version.csv --download-url "https://github.com/HYROX-EVENT-TECH/hyrox-et-vivenu-processor/releases/latest"

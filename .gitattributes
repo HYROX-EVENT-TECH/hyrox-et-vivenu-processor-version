@@ -1,0 +1,2 @@
+# The app reads version.csv byte for byte: keep it LF on every checkout.
+version.csv text eol=lf
